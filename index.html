@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StayPet - Community Pet & Plant Sitting</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <h1>StayPet</h1>
+        <p>Community-driven pet & plant sitting</p>
+      </div>
+      <button id="seedDataBtn" class="btn secondary">Load Demo Data</button>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <h2>Your Profile</h2>
+        <form id="profileForm" class="form-grid">
+          <label>
+            Name
+            <input id="name" required placeholder="e.g., Natalie" />
+          </label>
+          <label>
+            Neighborhood
+            <input id="neighborhood" required placeholder="e.g., Mission District" />
+          </label>
+          <label>
+            Home Type
+            <select id="homeType">
+              <option value="Apartment">Apartment</option>
+              <option value="House">House</option>
+              <option value="Condo">Condo</option>
+            </select>
+          </label>
+          <label>
+            Radius (miles)
+            <input id="radius" type="number" value="1" min="0.1" step="0.1" />
+          </label>
+          <label class="full">
+            Pets (comma-separated)
+            <input id="pets" placeholder="cat, small dog" />
+          </label>
+          <label class="full">
+            Plants (comma-separated)
+            <input id="plants" placeholder="succulents, herbs" />
+          </label>
+          <button class="btn" type="submit">Save Profile</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Post a Stay Request</h2>
+        <form id="requestForm" class="form-grid">
+          <label>
+            Type
+            <select id="requestType">
+              <option value="Pet Sitting">Pet Sitting</option>
+              <option value="Plant Care">Plant Care</option>
+              <option value="Pet + Plant">Pet + Plant</option>
+            </select>
+          </label>
+          <label>
+            Start Date
+            <input id="startDate" type="date" required />
+          </label>
+          <label>
+            End Date
+            <input id="endDate" type="date" required />
+          </label>
+          <label>
+            Exchange Type
+            <select id="exchangeType">
+              <option value="Free">Free</option>
+              <option value="Paid">Paid</option>
+              <option value="Barter">Barter</option>
+            </select>
+          </label>
+          <label>
+            Offer
+            <input id="offer" placeholder="e.g., $20/day or exchange favor" />
+          </label>
+          <label>
+            Max Distance (miles)
+            <input id="distance" type="number" value="1" min="0.1" step="0.1" />
+          </label>
+          <label class="full">
+            Notes
+            <textarea id="notes" rows="3" placeholder="Care details, feeding times, keys, etc."></textarea>
+          </label>
+          <button class="btn" type="submit">Publish Request</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Local Stay Requests</h2>
+        <div id="requestsList" class="stack"></div>
+      </section>
+
+      <section class="card">
+        <h2>Trust Network</h2>
+        <form id="vouchForm" class="inline-form">
+          <input id="vouchFrom" placeholder="Who vouches?" required />
+          <input id="vouchFor" placeholder="Who is vouched for?" required />
+          <input id="vouchReason" placeholder="Reason (optional)" />
+          <button class="btn" type="submit">Add Vouch</button>
+        </form>
+        <div id="trustGraph" class="stack"></div>
+      </section>
+
+      <section class="card">
+        <h2>Messages</h2>
+        <form id="messageForm" class="inline-form">
+          <input id="msgFrom" placeholder="From" required />
+          <input id="msgTo" placeholder="To" required />
+          <input id="msgBody" placeholder="Message" required />
+          <button class="btn" type="submit">Send</button>
+        </form>
+        <div id="messagesList" class="stack"></div>
+      </section>
+
+      <section class="card">
+        <h2>Simple Schedule</h2>
+        <form id="scheduleForm" class="inline-form">
+          <input id="schPerson" placeholder="Sitter name" required />
+          <input id="schTask" placeholder="Task" required />
+          <input id="schDate" type="date" required />
+          <button class="btn" type="submit">Add Slot</button>
+        </form>
+        <div id="scheduleList" class="stack"></div>
+      </section>
+    </main>
+
+    <template id="requestTemplate">
+      <article class="item">
+        <div class="row between">
+          <strong class="title"></strong>
+          <span class="chip exchange"></span>
+        </div>
+        <p class="meta"></p>
+        <p class="detail"></p>
+        <div class="row between">
+          <small class="trust"></small>
+          <button class="btn small apply">Apply to Help</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
